@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Marginalia — a private journal</title>
+<title>MindCanvas — a private journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -297,6 +297,54 @@
     .main{ padding:28px 22px; }
     .entry-content-input{ min-height:220px; }
   }
+
+  /* Sunset journal */
+  :root{--bg:#f2e7fc;--surface-alt:#fff7ed;--ink:#39183e;--ink-soft:#67506d;--accent:#802b94;--accent-soft:#eed6ff;--line:#dfcfe4;--radius:14px}
+  .sidebar{padding:28px 24px;width:clamp(316px,30vw,410px)}
+  .sidebar::before,.sidebar::after{display:none}
+  .brand{font-size:clamp(30px,3vw,42px);letter-spacing:-.045em}
+  .brand::before{content:'✿';color:#a241ac;margin-right:10px}
+  .brand-tag{margin-top:6px}
+  .tab{border:0;border-radius:11px;background:transparent;font:inherit;padding:10px}
+  .tabs{background:#f4e7fa}
+  .tab.active{color:var(--accent);font-weight:600}
+  label{font:500 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}
+  .btn,input{min-height:44px;min-width:0;font-size:16px}
+  .btn-primary{background:linear-gradient(110deg,#932f9f,#682d96);color:white}
+  .btn-primary:hover{background:#572073}
+  .btn-danger{background:#ffe3ec;color:#93143f;border-color:transparent}
+  .who{order:-2;background:none;border:none;padding:0}
+  .new-entry-btn{order:-1;margin:0 0 20px}
+  .entry-list{max-height:55vh;flex:auto}
+  .entry-list:before{content:'Recent entries';font:600 22px Fraunces,Georgia,serif;margin:12px 0}
+  .entry-item{background:#ffe1d4;border:1px solid transparent;padding:16px;overflow-wrap:anywhere}
+  .entry-item[data-mood="Grateful"],.entry-item[data-mood="Reflective"]{background:#d7f4e4}
+  .entry-item[data-mood="Happy"]{background:#ffedb8}
+  .entry-item[data-mood="Sad"],.entry-item[data-mood="Tired"]{background:#ddeaff}
+  .entry-list .entry-item.active{background:#eed6ff;border-color:#ad61cf}
+  .entry-item-title{font:600 19px Fraunces,Georgia,serif;margin-bottom:6px}
+  .entry-item-meta{font:13px 'Work Sans',sans-serif}
+  .main{padding:0 0 32px;min-width:0;background:linear-gradient(#e6cdfb,#fff0eb)}
+  .landscape{width:100%;display:block}
+  .main-inner{width:94%;max-width:920px;margin-top:-4%;position:relative}
+  .editor,.empty-state,.auth-card{background:white;border-radius:22px;box-shadow:0 12px 38px #54235c14}
+  .editor,.empty-state{padding:clamp(18px,3vw,44px);margin:0}
+  .empty-state h2{font-size:clamp(26px,3vw,44px);margin:12px 0}
+  .entry-title-input{font-size:clamp(26px,3.5vw,48px)}
+  .entry-meta-row{flex-wrap:wrap;gap:8px;font:14px 'Work Sans',sans-serif}
+  .mood-select{background:#d9f6dd;color:#225632;border:0;font:16px 'Work Sans',sans-serif}
+  .entry-content-input{font:19px/34px Georgia,serif;border-radius:0;min-height:34vh;background:repeating-linear-gradient(transparent 0 33px,#e7dafa 33px 34px)}
+  :focus-visible,.editor :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:780px){
+    .sidebar{width:100%;padding:20px}
+    .entry-list{max-height:180px}
+    .entry-item{flex:none}
+    .editor-actions{gap:5px;flex-wrap:wrap}
+    .editor-actions .btn{padding:8px;font-size:14px}
+    .app:not(:has(.session.show)) .main{order:-1;flex:none;padding:0}
+    .app:not(:has(.session.show)) .main-inner{display:none}
+    .app:not(:has(.session.show)){background:var(--surface-alt)}
+  }
 </style>
 </head>
 <body>
@@ -305,14 +353,14 @@
 
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar">
-    <p class="brand">Mind Canvas</p>
+    <p class="brand">MindCanvas</p>
     <p class="brand-tag">a private, dated journal</p>
 
     <!-- Logged out: auth card -->
     <div id="authCard" class="auth-card">
       <div class="tabs">
-        <div class="tab active" data-tab="login">Log in</div>
-        <div class="tab" data-tab="register">Register</div>
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="register">Register</button>
       </div>
 
       <form id="loginForm">
@@ -365,11 +413,25 @@
 
   <!-- ============ MAIN ============ -->
   <main class="main">
-    <div class="main-inner">
+    <svg class="landscape" aria-hidden="true" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c598ed"/><stop offset=".45" stop-color="#ffa59d"/><stop offset=".66" stop-color="#ffdc99"/><stop offset="1" stop-color="#9565bc"/></linearGradient>
+<g id="flower"><path d="M0 0Q10 30 0 85" stroke="#483963" stroke-width="3" fill="none"/>
+<ellipse cy="-8" rx="6" ry="10" transform="rotate(0)"/><ellipse cy="-8" rx="6" ry="10" transform="rotate(60)"/><ellipse cy="-8" rx="6" ry="10" transform="rotate(120)"/><ellipse cy="-8" rx="6" ry="10" transform="rotate(180)"/><ellipse cy="-8" rx="6" ry="10" transform="rotate(240)"/><ellipse cy="-8" rx="6" ry="10" transform="rotate(300)"/><circle r="5" fill="#ffca51"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V300H0Z"/>
+<circle cx="490" cy="108" r="84" fill="#fff6b9" opacity=".2"/><circle cx="490" cy="108" r="55" fill="#fff2b8"/>
+<path fill="#bc80bc" d="M0 134L145 50 290 136 375 100 500 166 671 76 900 144V184H0"/>
+<path fill="#8958a5" d="M0 94Q100 77 226 149T461 180H0M900 50Q780 72 688 133T526 180H900"/>
+<path fill="#553e83" d="M0 112Q100 137 182 179L368 206H0M900 106L694 177 582 199H900"/>
+<path stroke="#452e59" stroke-width="3" fill="none" d="M618 56q15 -3 21 8q7 -15 24 -16M680 39q8 0 12 6q6 -10 16 -10"/>
+<ellipse cx="477" cy="185" rx="75" ry="1.7" fill="#fff0b1"/><ellipse cx="490" cy="192" rx="71" ry="1.7" fill="#fff0b1"/><ellipse cx="503" cy="199" rx="67" ry="1.7" fill="#fff0b1"/><ellipse cx="477" cy="206" rx="63" ry="1.7" fill="#fff0b1"/><ellipse cx="490" cy="213" rx="59" ry="1.7" fill="#fff0b1"/><ellipse cx="503" cy="220" rx="55" ry="1.7" fill="#fff0b1"/><ellipse cx="477" cy="227" rx="51" ry="1.7" fill="#fff0b1"/><ellipse cx="490" cy="234" rx="47" ry="1.7" fill="#fff0b1"/><ellipse cx="503" cy="241" rx="43" ry="1.7" fill="#fff0b1"/><ellipse cx="477" cy="248" rx="39" ry="1.7" fill="#fff0b1"/><ellipse cx="490" cy="255" rx="35" ry="1.7" fill="#fff0b1"/><ellipse cx="503" cy="262" rx="31" ry="1.7" fill="#fff0b1"/><ellipse cx="477" cy="269" rx="27" ry="1.7" fill="#fff0b1"/><ellipse cx="490" cy="276" rx="23" ry="1.7" fill="#fff0b1"/>
+<path fill="#393061" d="M0 176Q130 224 380 300H0M900 164Q780 198 544 300H900"/>
+<use href="#flower" transform="translate(0 183.0) scale(0.45)" fill="#fe8d79"/><use href="#flower" transform="translate(15 218.65) scale(0.5800000000000001)" fill="#fed456"/><use href="#flower" transform="translate(30 206.3) scale(0.71)" fill="#c997fc"/><use href="#flower" transform="translate(45 241.95) scale(0.8400000000000001)" fill="#fff1d7"/><use href="#flower" transform="translate(60 229.6) scale(0.97)" fill="#fe8d79"/><use href="#flower" transform="translate(75 217.25) scale(0.45)" fill="#fed456"/><use href="#flower" transform="translate(90 252.9) scale(0.5800000000000001)" fill="#c997fc"/><use href="#flower" transform="translate(105 240.55) scale(0.71)" fill="#fff1d7"/><use href="#flower" transform="translate(120 228.2) scale(0.8400000000000001)" fill="#fe8d79"/><use href="#flower" transform="translate(135 263.85) scale(0.97)" fill="#fed456"/><use href="#flower" transform="translate(150 251.5) scale(0.45)" fill="#c997fc"/><use href="#flower" transform="translate(165 239.15) scale(0.5800000000000001)" fill="#fff1d7"/><use href="#flower" transform="translate(180 274.8) scale(0.71)" fill="#fe8d79"/><use href="#flower" transform="translate(195 262.45) scale(0.8400000000000001)" fill="#fed456"/><use href="#flower" transform="translate(210 250.1) scale(0.97)" fill="#c997fc"/><use href="#flower" transform="translate(225 285.75) scale(0.45)" fill="#fff1d7"/><use href="#flower" transform="translate(240 273.4) scale(0.5800000000000001)" fill="#fe8d79"/><use href="#flower" transform="translate(255 309.05) scale(0.71)" fill="#fed456"/><use href="#flower" transform="translate(270 296.7) scale(0.8400000000000001)" fill="#c997fc"/><use href="#flower" transform="translate(285 284.35) scale(0.97)" fill="#fff1d7"/><use href="#flower" transform="translate(615 315.35) scale(0.45)" fill="#fe8d79"/><use href="#flower" transform="translate(630 293.7) scale(0.5800000000000001)" fill="#fed456"/><use href="#flower" transform="translate(645 272.05) scale(0.71)" fill="#c997fc"/><use href="#flower" transform="translate(660 298.4) scale(0.8400000000000001)" fill="#fff1d7"/><use href="#flower" transform="translate(675 276.75) scale(0.97)" fill="#fe8d79"/><use href="#flower" transform="translate(690 255.1) scale(0.45)" fill="#fed456"/><use href="#flower" transform="translate(705 281.45) scale(0.5800000000000001)" fill="#c997fc"/><use href="#flower" transform="translate(720 259.8) scale(0.71)" fill="#fff1d7"/><use href="#flower" transform="translate(735 238.15) scale(0.8400000000000001)" fill="#fe8d79"/><use href="#flower" transform="translate(750 264.5) scale(0.97)" fill="#fed456"/><use href="#flower" transform="translate(765 242.85) scale(0.45)" fill="#c997fc"/><use href="#flower" transform="translate(780 221.2) scale(0.5800000000000001)" fill="#fff1d7"/><use href="#flower" transform="translate(795 247.55) scale(0.71)" fill="#fe8d79"/><use href="#flower" transform="translate(810 225.9) scale(0.8400000000000001)" fill="#fed456"/><use href="#flower" transform="translate(825 252.25) scale(0.97)" fill="#c997fc"/><use href="#flower" transform="translate(840 230.6) scale(0.45)" fill="#fff1d7"/><use href="#flower" transform="translate(855 208.95) scale(0.5800000000000001)" fill="#fe8d79"/><use href="#flower" transform="translate(870 235.3) scale(0.71)" fill="#fed456"/><use href="#flower" transform="translate(885 213.65) scale(0.8400000000000001)" fill="#c997fc"/><use href="#flower" transform="translate(900 192.0) scale(0.97)" fill="#fff1d7"/></svg><div class="main-inner">
 
       <div class="empty-state" id="emptyState">
-        <h2>Nothing selected, yet.</h2>
-        <p>Log in and choose an entry, or start a new one.</p>
+        <h2>What stayed with you today?</h2>
+        <p>Write about one small moment you want to remember.</p>
       </div>
 
       <div class="editor" id="editor">
@@ -542,6 +604,12 @@
     list.innerHTML = '';
     state.entries.forEach(entry => {
       const item = document.createElement('div');
+      item.dataset.mood = entry.mood || 'Reflective';
+      item.tabIndex = 0;
+      item.setAttribute('role','button');
+      item.onkeydown = e => {
+        if (['Enter',' '].includes(e.key)) { e.preventDefault(); item.click(); }
+      };
       item.className = 'entry-item' + (entry.entry_id === state.selectedId ? ' active' : '');
       item.innerHTML = `
         <div class="entry-item-title">${escapeHtml(entry.title)}</div>
